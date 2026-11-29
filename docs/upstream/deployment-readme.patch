@@ -5,7 +5,7 @@ diff --git a/README.md b/README.md
  # Dog_deploy — 四轮足机器人推理部署
  
 -基于 ROS2 Jazzy + ONNX Runtime 的机器人强化学习策略推理部署系统，支持 DAMIAO IMU 和 CAN/CAN-FD 电机驱动。
-+本分支面向 Orange Pi CM5（RK3588 / ARM64），使用 ROS 2 Humble、C++ 和 ONNX Runtime 部署四轮足策略。wheel_quad 有 12 个腿部关节和 4 个轮电机。腿接收位置目标，轮接收速度目标。IMU 提供姿态和角速度，电机反馈经四路 CAN 汇入推理节点。
++整机项目的部署设备为 RDK X5。已审查的部署配置使用 ROS 2 Humble、C++ 和 ONNX Runtime。wheel_quad 有 12 个腿部关节和 4 个轮电机。腿接收位置目标，轮接收速度目标。IMU 提供姿态和角速度，电机反馈经四路 CAN 汇入推理节点。
 +
 +整机集成和接口审查见 [Robocon WheelDog 2026](https://github.com/HaoRan666666/Robocon_Wheeldog_2026)。训练、导出和 MuJoCo 回放见 [Dog_train 的 master 分支](https://github.com/HaoRan666666/Dog_train/tree/master)。
  
@@ -32,7 +32,7 @@ diff --git a/README.md b/README.md
 -| ONNX Runtime | 1.21+ | 已内置在 `thirdparty/` 中 |
 -
 -### 一键安装依赖
-+CM5 使用 Ubuntu 22.04、ROS 2 Humble 和 ARM64 ONNX Runtime。依赖、运行权限和板端操作见 [CM5 构建说明](CM5_BUILD.md)。
++参考构建环境使用 Ubuntu 22.04、ROS 2 Humble 和 ARM64 ONNX Runtime，见 [CM5 构建说明](CM5_BUILD.md)。在 RDK X5 上运行前，核对板端依赖、设备权限和 CAN、IMU 接口。
  
  ```bash
 -sudo apt install -y libeigen3-dev libfmt-dev libboost-system-dev pybind11-dev ccache

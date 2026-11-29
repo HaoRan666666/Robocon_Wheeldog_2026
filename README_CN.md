@@ -8,11 +8,15 @@ Robocon WheelDog 2026 是面向 Robocon 的四轮足机器人运动控制项目�
 
 ## 运动演示
 
-| 高台攀爬 | 无视觉台阶通行 |
+### 80 cm 高台攀爬
+
+| Isaac Lab | MuJoCo Sim2Sim |
 | --- | --- |
-| 待补原始视频。项目报告最高 **90 cm**。 | 待补原始视频。项目报告最高 **25 cm**。 |
-| **后双轮平衡行走** | **翻倒自主起身** |
-| 待补后双轮支撑和移动的原始视频。 | 待补侧躺、仰面起身的原始视频。 |
+| ![Isaac Lab 中的 80 cm 高台攀爬](docs/media/platform80cm_isaaclab.gif) | ![MuJoCo 中的 80 cm 高台攀爬](docs/media/platform80cm_mujoco.gif) |
+
+| 无视觉台阶通行 | 后双轮平衡行走 | 翻倒自主起身 |
+| --- | --- | --- |
+| 待补原始视频。项目报告最高 **25 cm**。 | 待补后双轮支撑和移动的原始视频。 | 待补侧躺、仰面起身的原始视频。 |
 
 ## 核心特性
 
@@ -29,9 +33,9 @@ Robocon WheelDog 2026 是面向 Robocon 的四轮足机器人运动控制项目�
 | 构型 | 四轮足 |
 | 执行器 | 16 个，含 12 个腿部关节和 4 个轮电机 |
 | 控制模式 | 腿部位置控制，轮端速度控制 |
-| 主控 | Orange Pi CM5（RK3588） |
+| 主控 | RDK X5 |
 | 标称频率 | 策略推理 50 Hz，电机控制 400 Hz |
-| CM5 默认策略观测 | 3 帧，共 159 维 |
+| 默认策略观测 | 3 帧，共 159 维（上游 `CM5` 分支） |
 | 通信 | 四路 CAN |
 | 部署 | C++ / ROS 2 Humble / ONNX |
 
@@ -49,11 +53,11 @@ flowchart LR
   Reward --> PPO
   PPO --> Export["Actor 导出"]
   Export -->|TorchScript| MJ["MuJoCo Sim2Sim"]
-  Export -->|ONNX| RK["RK3588 策略推理 · 50 Hz"]
-  IMU["IMU"] --> RK
-  RK --> Ctrl["电机控制 · 400 Hz"]
+  Export -->|ONNX| RDK["RDK X5 策略推理 · 50 Hz"]
+  IMU["IMU"] --> RDK
+  RDK --> Ctrl["电机控制 · 400 Hz"]
   Ctrl --> CAN["四路 CAN"]
-  CAN -->|电机反馈| RK
+  CAN -->|电机反馈| RDK
   CAN --> Leg["12 个腿部关节"]
   CAN --> Wheels["4 个轮电机"]
 ```
@@ -66,7 +70,7 @@ flowchart LR
 - **非对称 Actor–Critic**给盲走策略输入本体历史和速度指令。Critic 训练时额外接收高度扫描，部署端的 Actor 输入无需地形扫描。
 - **地形课程学习**根据机器人相对地形原点的平面位移推进地形等级。达到升级距离时提高难度。未升级且位移低于指令行程一半时降低难度。
 - **后双轮平衡**通过竖直姿态奖励、沿朝向的前向速度跟踪、世界系偏航速度跟踪和前腿接触约束，塑造后轮支撑的运动。
-- **翻倒恢复**在平台任务的平地部分引入侧躺和仰面随机初始化，以直立度塑造起身动作，并门控部分干扰项。当前 CM5 默认推理路径有翻倒停机保护。
+- **翻倒恢复**在平台任务的平地部分引入侧躺和仰面随机初始化，以直立度塑造起身动作，并门控部分干扰项。上游 `CM5` 分支的默认推理路径有翻倒停机保护。
 
 公式、课程阈值、复位和终止条件见[强化学习方法](docs/methodology.md)。
 
@@ -78,13 +82,13 @@ flowchart LR
 | 无视觉台阶通行 | 25 cm | 项目报告，Isaac Lab 地形参数上限为 25 cm，待补通行记录及阶段。 |
 | 后双轮平衡行走 | 后双轮支撑及移动 | 已有训练任务，待补演示记录及阶段。 |
 | 翻倒恢复 | 翻倒自主起身 | 已有训练机制，待补演示记录及阶段。 |
-| 策略 / 电机频率 | 50 Hz / 400 Hz | CM5 配置值，待补实测频率和抖动。 |
+| 策略 / 电机频率 | 50 Hz / 400 Hz | 上游 `CM5` 分支配置值，待补 RDK X5 实测频率和抖动。 |
 
 [实验记录](docs/experiments.md)列出训练、Sim2Sim、嵌入式与实机运动各阶段的证据。成功率、最大速度、推理延迟、训练曲线和消融结果待补。
 
 ## Sim2Sim 与实机部署
 
-普通 Actor 导出 TorchScript 用于 MuJoCo、ONNX 用于 CM5。默认策略按观测分量分组拼接 3 帧。运行端将 IMU 姿态和角速度转换至机身约定，映射 16 个关节索引，并输出腿部位置与轮端速度目标。[策略接口](docs/policy_interface.md)记录归一化、帧序、映射、方向、控制增益和已发现的差异。[部署说明](docs/deployment.md)提供上游构建及分阶段硬件测试入口。
+普通 Actor 导出 TorchScript 用于 MuJoCo、ONNX 用于在 RDK X5 上部署。默认策略按观测分量分组拼接 3 帧。运行端将 IMU 姿态和角速度转换至机身约定，映射 16 个关节索引，并输出腿部位置与轮端速度目标。[策略接口](docs/policy_interface.md)记录归一化、帧序、映射、方向、控制增益和已发现的差异。[部署说明](docs/deployment.md)提供上游构建及分阶段硬件测试入口。
 
 ## 资源导航
 
@@ -105,7 +109,7 @@ git clone --branch master https://github.com/HaoRan666666/Dog_train.git
 git clone --branch CM5 https://github.com/HaoRan666666/Dog_deploy.git
 ```
 
-训练、回放及导出见[训练仓库说明](https://github.com/HaoRan666666/Dog_train/blob/master/README.md)。构建与启动见 [CM5 构建文档](https://github.com/HaoRan666666/Dog_deploy/blob/CM5/CM5_BUILD.md)。
+部署设备为 RDK X5，上游部署源码使用 `CM5` 分支。训练、回放及导出见[训练仓库说明](https://github.com/HaoRan666666/Dog_train/blob/master/README.md)。构建与启动见 [CM5 构建文档](https://github.com/HaoRan666666/Dog_deploy/blob/CM5/CM5_BUILD.md)。
 
 ## 参考与致谢
 

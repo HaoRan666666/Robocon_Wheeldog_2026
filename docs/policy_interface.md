@@ -1,8 +1,8 @@
 # Policy interface / 策略接口
 
-Scope is the RP_wd proprioceptive training path and the CM5 `wheel_quad/default` configuration. See [reviewed commits](../MODULES.md). Vision policies and alternate robot profiles have separate contracts.
+Scope is the RP_wd proprioceptive training path and the `wheel_quad/default` configuration on the reviewed upstream `CM5` branch. See [reviewed commits](../MODULES.md). Vision policies and alternate robot profiles have separate contracts.
 
-| Interface | Training / MuJoCo | CM5 deployment | Audit |
+| Interface | Training / MuJoCo | Reviewed deployment configuration | Audit |
 | --- | --- | --- | --- |
 | Observation | Body angular velocity (3), projected gravity (3), velocity command (3), default-relative leg positions (12), all joint velocities (16), last action (16). | YAML field widths and C++ builders match. | 53 values per frame. ONNX input `obs` is float32 `[1, 159]`. |
 | History | 3 frames, grouped by observation term with oldest-to-newest ordering. The audited MuJoCo code zero-pads history on startup. | `obs_major`, 3 frames, repeats the first measured sample during initialization. | Layout matches. Startup vectors can differ. Compare after reset and after the history fills. |
@@ -27,9 +27,9 @@ The last-action observation in deployment reads the previous model output after 
 
 | Policy | Training SHA and run | ONNX artifact | Deployment baseline | Status |
 | --- | --- | --- | --- | --- |
-| CM5 `wheel_quad/default` (flat) | Pending export provenance | `policy_flat_092243.onnx`, opset 18, SHA-256 `834080132319065549677de3796d94bd21393b90a92ce5b693cb2468112d701a` | `cf7e64ac9a2148d3f58135148c8eb75033c21758` | ONNX structural check passed. Numerical replay and hardware test pending. |
+| `wheel_quad/default` (flat, `CM5` branch) | Pending export provenance | `policy_flat_092243.onnx`, opset 18, SHA-256 `834080132319065549677de3796d94bd21393b90a92ce5b693cb2468112d701a` | `cf7e64ac9a2148d3f58135148c8eb75033c21758` | ONNX structural check passed. Numerical replay and hardware test pending. |
 | Platform, blind stairs, biped and recovery | Pending per-task record | Pending artifact selection and approvals | Pending per-task configuration | Pending paired runs. |
 
 For each release record training SHA, task ID, run/checkpoint and exporter revision, file digest, tensor signatures, normalization, history startup, maps and signs, default pose, action scales, gains, coordinate conventions, deployment SHA and matching replay/hardware result. Record calibration references in the team's private hardware documentation.
 
-[Training environment](https://github.com/HaoRan666666/Dog_train/blob/fc5688f76e3275c5dada356d7cb23bd077c7bf3b/source/Dog/Dog/tasks/manager_based/RP_wd/walk_env_cfg.py) · [CM5 policy config](https://github.com/HaoRan666666/Dog_deploy/blob/cf7e64ac9a2148d3f58135148c8eb75033c21758/src/inference/robots/wheel_quad/configs/default.yaml) · [C++ inference](https://github.com/HaoRan666666/Dog_deploy/blob/cf7e64ac9a2148d3f58135148c8eb75033c21758/src/inference/src/inference_node.cpp)
+[Training environment](https://github.com/HaoRan666666/Dog_train/blob/fc5688f76e3275c5dada356d7cb23bd077c7bf3b/source/Dog/Dog/tasks/manager_based/RP_wd/walk_env_cfg.py) · [Upstream policy config](https://github.com/HaoRan666666/Dog_deploy/blob/cf7e64ac9a2148d3f58135148c8eb75033c21758/src/inference/robots/wheel_quad/configs/default.yaml) · [C++ inference](https://github.com/HaoRan666666/Dog_deploy/blob/cf7e64ac9a2148d3f58135148c8eb75033c21758/src/inference/src/inference_node.cpp)
