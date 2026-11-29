@@ -1,0 +1,130 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -1,6 +1,8 @@
+ # Dog_deploy — 四轮足机器人推理部署
+ 
+-基于 ROS2 Jazzy + ONNX Runtime 的机器人强化学习策略推理部署系统，支持 DAMIAO IMU 和 CAN/CAN-FD 电机驱动。
++本分支面向 Orange Pi CM5（RK3588 / ARM64），使用 ROS 2 Humble、C++ 和 ONNX Runtime 部署四轮足策略。wheel_quad 有 12 个腿部关节和 4 个轮电机。腿接收位置目标，轮接收速度目标。IMU 提供姿态和角速度，电机反馈经四路 CAN 汇入推理节点。
++
++整机集成和接口审查见 [Robocon WheelDog 2026](https://github.com/HaoRan666666/Robocon_Wheeldog_2026)。训练、导出和 MuJoCo 回放见 [Dog_train 的 master 分支](https://github.com/HaoRan666666/Dog_train/tree/master)。
+ 
+ ## 项目结构
+ 
+@@ -35,48 +37,12 @@
+     └── roboparty_motors  (MotorDriver 基类 + 工厂)
+ ```
+ 
+-## 环境要求
++## 环境与构建
+ 
+-| 依赖 | 版本 | 安装方式 |
+-|------|------|---------|
+-| Ubuntu | 24.04 | — |
+-| ROS2 | Jazzy | [官方安装](https://docs.ros.org/en/jazzy/Installation.html) |
+-| GCC | ≥11 | 系统自带 |
+-| CMake | ≥3.16 | 系统自带 |
+-| Eigen3 | ≥3.3 | `apt install libeigen3-dev` |
+-| fmt | ≥8.0 | `apt install libfmt-dev` |
+-| Boost | ≥1.74 | `apt install libboost-system-dev` |
+-| pybind11 | — | `apt install pybind11-dev` |
+-| Python3 | ≥3.10 | 系统自带 |
+-| ONNX Runtime | 1.21+ | 已内置在 `thirdparty/` 中 |
+-
+-### 一键安装依赖
++CM5 使用 Ubuntu 22.04、ROS 2 Humble 和 ARM64 ONNX Runtime。依赖、运行权限和板端操作见 [CM5 构建说明](CM5_BUILD.md)。
+ 
+ ```bash
+-sudo apt install -y libeigen3-dev libfmt-dev libboost-system-dev pybind11-dev ccache
+-```
+-
+-## 构建
+-
+-### 1. 构建 damiao_imu 和 motors
+-
+-```bash
+-source /opt/ros/jazzy/setup.bash
+-colcon build --packages-select damiao_imu roboparty_motors
+-```
+-
+-### 2. 构建 inference (依赖前两步的产物)
+-
+-```bash
+-source install/setup.bash
+-colcon build --packages-select roboparty_inference
+-```
+-
+-### 3. 一键全量构建
+-
+-```bash
+-source /opt/ros/jazzy/setup.bash
+-rm -rf build install log
++source /opt/ros/humble/setup.bash
+ colcon build --packages-select damiao_imu roboparty_motors
+ source install/setup.bash
+ colcon build --packages-select roboparty_inference
+@@ -86,10 +52,10 @@
+ 
+ ### 推理节点 (机器人控制)
+ 
+-启动推理节点，直接读取 IMU 和电机硬件：
++推理节点直接读取 IMU 和电机硬件。板端权限和分阶段验证步骤见 [CM5 构建说明](CM5_BUILD.md)和[实机测试流程](DEPLOYMENT_TEST.md)。以下为 launch 文件参数示例。
+ 
+ ```bash
+-source /opt/ros/jazzy/setup.bash
++source /opt/ros/humble/setup.bash
+ source install/setup.bash
+ 
+ # wheel_quad 机器人 (默认)
+@@ -107,7 +73,7 @@
+ 仅运行 IMU 数据发布（不启动推理）：
+ 
+ ```bash
+-source /opt/ros/jazzy/setup.bash
++source /opt/ros/humble/setup.bash
+ source install/setup.bash
+ 
+ ros2 launch damiao_imu damiao_imu.launch.py device:=/dev/ttyACM0
+@@ -180,7 +146,7 @@
+ 
+ | 机器人 | 关节数 | 说明 |
+ |--------|--------|------|
+-| `wheel_quad` | 16 | 四轮足机器人 (LRO_CAN + RS02 电机) |
++| `wheel_quad` | 16 | 四轮足机器人 |
+ | `rpo` | 23 | 双足机器人 (LRO CAN-FD 电机) |
+ 
+ ## 线程模型
+@@ -189,23 +155,23 @@
+ main        SCHED_FIFO 50   ROS2 回调 (话题订阅 + Service)
+ executor₀   默认调度        手柄/cmd_vel/joint_state 回调
+ executor₁   默认调度        Service 回调
+-control     SCHED_FIFO 70   动作发布 250Hz
++control     SCHED_FIFO 70   电机控制 400Hz
+ inference   SCHED_FIFO 70   ONNX 推理 50Hz
+ ```
+ 
+ ## 实时性要求
+ 
+-- 控制周期: `dt × decimation = 0.004 × 5 = 0.02s` (50Hz 推理)
+-- 动作发布: 250Hz (`1/dt`)
++- 推理周期 `dt × decimation = 0.0025 × 8 = 0.02 s`（标称 50 Hz）
++- 电机控制周期 `dt = 0.0025 s`（标称 400 Hz）
+ - `mlockall()` 锁定内存防止 swap 抖动
+ - 建议使用实时内核 (`linux-image-rt`) 以获得最佳实时性能
+ 
+-## RDK5 迁移注意事项
++## wheel_quad 策略接口与保护
+ 
+-参见 [RDK5 兼容性分析](#) 了解从 x86_64/ROS2 Jazzy 迁移到 ARM64/ROS2 Humble 的注意事项：
++默认策略按观测分量拼接 3 帧。从旧到新的历史排列用于机体角速度、投影重力、速度指令、相对腿部关节位置、所有关节速度和上一动作。每帧 53 维，ONNX 输入 `obs` 为 `[1, 159]`，输出 `actions` 为 `[1, 16]`。部署侧按配置进行观测缩放，默认模型图包含归一化算子。
+ 
+-- ONNX Runtime 需要替换为 ARM64 版本
+-- fmt 版本降级 (9→8)，不影响使用
+-- damiao_imu 需要在 Humble 下重新 colcon build
+-- `offline_threshold_` 建议调大以容忍 ARM 实时性差异
+-- CAN 接口可能不同于 x86_64 设备
++`usd2urdf` 将按关节类型排列的策略输入输出映射至按腿排列的 URDF 索引。RobotInterface 应用电机方向、编码器校准和 IMU 外参。控制线程对目标做指数平滑。姿态重力阈值及关节限位可触发停机，电机离线检查由硬件接口处理。默认配置的翻倒停机行为影响起身策略验证，复核时以 [实机测试流程](DEPLOYMENT_TEST.md)为准。
++
++- [默认策略配置](src/inference/robots/wheel_quad/configs/default.yaml)
++- [反馈、映射与 IMU 外参实现](src/inference/include/robot_interface.hpp)
++- [推理和控制线程](src/inference/src/inference_node.cpp)

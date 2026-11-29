@@ -1,0 +1,23 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -3,6 +3,19 @@
+ 基于 **Isaac Lab / Isaac Sim** 的机器人运动控制强化学习项目，使用 **RSL-RL PPO** 训练策略，并提供 **MuJoCo sim2sim** 验证工具。
+ 
+ 项目包含 RP_wd 轮腿机器人、RPMini 双足机器人，以及 L1、BPX、RCdog 四足机器人的任务配置。其中 RP_wd 支持平地、台阶、平台、双轮足站立行走和深度感知任务。
++
++整机概览、运动演示索引及接口审查见 [Robocon WheelDog 2026](https://github.com/HaoRan666666/Robocon_Wheeldog_2026)。实机源码与部署文档见 [Dog_deploy 的 CM5 分支](https://github.com/HaoRan666666/Dog_deploy/tree/CM5)。
++
++## RP_wd 训练方法
++
++| 运动任务 | 策略与奖励实现 |
++| --- | --- |
++| 高台攀爬 | `RP_wd_Walk_Platform` 用地形射线命中高度的 P95−P5 切换姿态和关节惩罚。平坦时强化默认姿态约束，非平坦时允许较大的俯仰动作。 |
++| 无视觉台阶 | `RP_wd_Walk_Terrain` 的 PPO Actor 使用 3 帧本体观测与速度指令。Critic 额外接收高度扫描。按平面位移和指令行程调整课程等级。 |
++| 后双轮行走 | `RP_wd_Walk_Biped` 使用机身竖直、前腿收起、世界系偏航及沿朝向前进的跟踪奖励。 |
++| 翻倒恢复 | 平台任务的平地列包含侧躺和仰面复位、直立度奖励及部分惩罚门控。 |
++
++任务实现参见 [RP_wd 配置](source/Dog/Dog/tasks/manager_based/RP_wd)。实验表现以对应 checkpoint、场景、日志和原始演示为准。
+ 
+ ## 主要功能
+ 
