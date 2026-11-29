@@ -9,7 +9,7 @@
 
 | Task | Project report | Source evidence |
 | --- | --- | --- |
-| High platform climbing | Up to **90 cm** | Platform task and adaptive rewards. Reviewed pit depth parameter ends at 80 cm. |
+| High platform climbing | Up to **85 cm** | Isaac Lab and MuJoCo showcase clips. Run records and measured obstacle dimensions are pending. |
 | Blind stair traversal | Up to **25 cm** | Blind actor and stair curriculum with a 25 cm height bound. |
 | Bipedal wheel locomotion | Rear two-wheel balancing and locomotion | Biped task, contact constraints and velocity tracking. |
 | Fall recovery | Autonomous self-righting | Fallen resets and stand-up shaping in the platform task. Fall shutdown is enabled in the default code path on the upstream `CM5` branch. |

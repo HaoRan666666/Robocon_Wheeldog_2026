@@ -1,121 +1,119 @@
-# Robocon WheelDog 2026
+<h1 align="center">Robocon WheelDog 2026</h1>
+<p align="center">基于强化学习的四轮足机器人复杂地形运动控制</p>
 
-简体中文 · [English](README.md)
+<p align="center">
+  <a href="https://github.com/isaac-sim/IsaacLab"><img alt="Isaac Lab" src="https://img.shields.io/badge/Isaac%20Lab-344054?style=flat-square"></a>
+  <a href="https://pytorch.org/"><img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-344054?style=flat-square"></a>
+  <a href="https://github.com/google-deepmind/mujoco"><img alt="MuJoCo" src="https://img.shields.io/badge/MuJoCo-344054?style=flat-square"></a>
+  <a href="https://docs.ros.org/en/humble/index.html"><img alt="ROS 2" src="https://img.shields.io/badge/ROS%202-344054?style=flat-square"></a>
+  <a href="https://onnx.ai/"><img alt="ONNX" src="https://img.shields.io/badge/ONNX-344054?style=flat-square"></a>
+  <a href="https://isocpp.org/"><img alt="C++" src="https://img.shields.io/badge/C%2B%2B-344054?style=flat-square"></a>
+</p>
+
+<p align="center"><strong>简体中文</strong> · <a href="README.md">English</a></p>
 
 ## 项目概览
 
-Robocon WheelDog 2026 是面向 Robocon 的四轮足机器人运动控制项目。机器人有 12 个腿部关节和 4 个轮电机，可利用腿部支撑、改变机身姿态并由轮端驱动。项目覆盖 Isaac Lab 强化学习训练、高台与台阶任务、后双轮平衡、翻倒恢复训练、MuJoCo 跨仿真回放，以及嵌入式 ONNX 推理和电机控制。
+Robocon WheelDog 2026 是面向 Robocon 复杂地形任务的四轮足机器人。项目在 Isaac Lab 中使用 PPO 训练高台攀爬、无视觉台阶通行、后双轮平衡行走和翻倒自主起身。
+
+工程链路覆盖 Isaac Lab 策略训练、MuJoCo Sim2Sim 验证，以及面向 RDK X5 的嵌入式部署。
 
 ## 运动演示
 
-### 80 cm 高台攀爬
+| 任务 | Isaac Lab | MuJoCo |
+| --- | :---: | :---: |
+| **85 cm 高台攀爬** | <img src="docs/media/platform80cm_isaaclab.gif" width="320" alt="Isaac Lab 85 cm 高台攀爬"> | <img src="docs/media/platform80cm_mujoco.gif" width="320" alt="MuJoCo 85 cm 高台攀爬"> |
+| **25 cm 无视觉台阶通行** | <img src="docs/media/stair25cm_isaaclab.gif" width="320" alt="Isaac Lab 25 cm 无视觉台阶通行"> | <img src="docs/media/stair25cm_mujoco.gif" width="320" alt="MuJoCo 25 cm 无视觉台阶通行"> |
+| **后双轮平衡行走与转向** | <img src="docs/media/biped_turns_isaaclab.gif" width="320" alt="Isaac Lab 后双轮平衡行走与转向"> | <img src="docs/media/biped_turns_mujoco.gif" width="320" alt="MuJoCo 后双轮平衡行走与转向"> |
+| **翻倒自主起身（仰面）** | <img src="docs/media/recovery_supine_isaaclab.gif" width="320" alt="Isaac Lab 仰面起身"> | <img src="docs/media/recovery_supine_mujoco.gif" width="320" alt="MuJoCo 仰面起身"> |
 
-| Isaac Lab | MuJoCo Sim2Sim |
-| --- | --- |
-| ![Isaac Lab 中的 80 cm 高台攀爬](docs/media/platform80cm_isaaclab.gif) | ![MuJoCo 中的 80 cm 高台攀爬](docs/media/platform80cm_mujoco.gif) |
+表中 GIF 均为仿真演示，证据状态见[性能指标](#性能指标)。
 
-### 25 cm 无视觉台阶通行
+## 技术亮点
 
-| Isaac Lab | MuJoCo Sim2Sim |
-| --- | --- |
-| ![Isaac Lab 中的 25 cm 无视觉台阶通行](docs/media/stair25cm_isaaclab.gif) | ![MuJoCo 中的 25 cm 无视觉台阶通行](docs/media/stair25cm_mujoco.gif) |
-
-### 翻倒自主起身（仰面）
-
-| Isaac Lab | MuJoCo Sim2Sim |
-| --- | --- |
-| ![Isaac Lab 仰面起身演示](docs/media/recovery_supine_isaaclab.gif) | ![MuJoCo 仰面起身演示](docs/media/recovery_supine_mujoco.gif) |
-
-### 后双轮平衡行走
-
-| Isaac Lab | MuJoCo Sim2Sim |
-| --- | --- |
-| ![Isaac Lab 后双轮平衡行走与转向](docs/media/biped_turns_isaaclab.gif) | ![MuJoCo 后双轮平衡行走与转向](docs/media/biped_turns_mujoco.gif) |
-
-## 核心特性
-
-| 训练与仿真 | 嵌入式部署 |
-| --- | --- |
-| PPO 强化学习、地形自适应奖励、非对称 Actor–Critic | ONNX 策略部署、C++ / ROS 2 |
-| 地形课程学习、多任务运动策略 | 策略与电机多频率控制 |
-| MuJoCo Sim2Sim 验证路径 | 腿部位置控制与轮端速度控制 |
-
-## 机器人规格
-
-| 项目 | 参数 |
-| --- | --- |
-| 构型 | 四轮足 |
-| 执行器 | 16 个，含 12 个腿部关节和 4 个轮电机 |
-| 控制模式 | 腿部位置控制，轮端速度控制 |
-| 主控 | RDK X5 |
-| 标称频率 | 策略推理 50 Hz，电机控制 400 Hz |
-| 默认策略观测 | 3 帧，共 159 维（上游 `CM5` 分支） |
-| 通信 | 四路 CAN |
-| 部署 | C++ / ROS 2 Humble / ONNX |
-
-参数范围见[机器人规格](docs/robot_specifications.md)。
+- **地形自适应奖励机制。** 高台训练通过高度扫描估计局部平坦度，动态调整机身姿态和关节惩罚权重，在平地鼓励稳定运动，在越障时给俯仰和腿部动作留出空间。[奖励设计](docs/methodology.md#terrain-adaptive-reward--地形自适应奖励)
+- **无视觉复杂地形运动控制。** 非对称 Actor–Critic 为 Actor 提供本体历史观测和速度指令，Critic 在训练时额外接收特权地形高度。地形课程根据训练进展逐步提高越障难度。部署时 Actor 依赖 IMU 和电机反馈，无需摄像头或地形扫描输入。[训练方法](docs/methodology.md)
+- **多运动任务强化学习。** 高台攀爬、无视觉台阶通行和后双轮平衡行走各有专用训练配置。高台任务的平地区域还通过随机侧躺和仰面起始姿态训练翻倒恢复。[任务设计](docs/methodology.md)
+- **Sim2Sim 与嵌入式部署。** MuJoCo 使用 TorchScript Actor 回放。嵌入式链路导出 ONNX，由 RDK X5 推理，C++ 和 ROS 2 分别调度策略与电机控制循环。跨平台对齐涵盖历史观测、IMU 坐标约定和关节映射。[策略接口](docs/policy_interface.md) · [部署流程](docs/deployment.md)
 
 ## 系统架构
 
 ```mermaid
-flowchart LR
-  IL["Isaac Lab RP_wd"] --> Obs["本体历史观测"]
-  IL --> Crit["Critic 特权高度扫描"]
-  IL --> Reward["地形自适应奖励"]
-  Obs --> PPO["PPO Actor–Critic"]
-  Crit -->|Critic| PPO
-  Reward --> PPO
-  PPO --> Export["Actor 导出"]
-  Export -->|TorchScript| MJ["MuJoCo Sim2Sim"]
-  Export -->|ONNX| RDK["RDK X5 策略推理 · 50 Hz"]
-  IMU["IMU"] --> RDK
-  RDK --> Ctrl["电机控制 · 400 Hz"]
-  Ctrl --> CAN["四路 CAN"]
-  CAN -->|电机反馈| RDK
-  CAN --> Leg["12 个腿部关节"]
-  CAN --> Wheels["4 个轮电机"]
+flowchart TB
+  subgraph Training["强化学习训练"]
+    Sim["Isaac Lab 并行仿真"]
+    Sim --> Obs["本体历史观测与指令"]
+    Sim --> Heights["特权地形高度"]
+    Sim --> Reward["地形自适应奖励"]
+    Obs -->|Actor 与 Critic| PPO["PPO Actor–Critic"]
+    Heights -->|仅 Critic| PPO
+    Reward --> PPO
+    PPO --> Export["导出训练后的 Actor"]
+  end
+
+  subgraph Validation["Sim2Sim 验证"]
+    MJ["MuJoCo 策略回放"]
+  end
+
+  subgraph Hardware["实机部署"]
+    IMU["IMU 数据采集"] --> Infer["RDK X5 · 50 Hz 策略推理"]
+    Infer --> Ctrl["C++ / ROS 2 · 400 Hz 电机控制"]
+    Ctrl -->|电机指令| CAN["四路 CAN"]
+    CAN <--> Actuators["12 个腿部关节 · 4 个轮电机"]
+    CAN -->|关节反馈| Infer
+  end
+
+  Export -->|TorchScript| MJ
+  Export -->|ONNX| Infer
 ```
 
-传感器、数据流和线程边界见[系统架构](docs/architecture.md)。
+[详细系统架构](docs/architecture.md)
 
-## 强化学习方法
+## 机器人规格
 
-- **地形自适应奖励**用射线命中地面高度的 P95−P5 判断平坦度。高度差小于 5 cm 时强化机身水平和腿部默认姿态约束。地形不平时放开俯仰，并保留侧倾及分组关节惩罚。
-- **非对称 Actor–Critic**给盲走策略输入本体历史和速度指令。Critic 训练时额外接收高度扫描，部署端的 Actor 输入无需地形扫描。
-- **地形课程学习**根据机器人相对地形原点的平面位移推进地形等级。达到升级距离时提高难度。未升级且位移低于指令行程一半时降低难度。
-- **后双轮平衡**通过竖直姿态奖励、沿朝向的前向速度跟踪、世界系偏航速度跟踪和前腿接触约束，塑造后轮支撑的运动。
-- **翻倒恢复**在平台任务的平地部分引入侧躺和仰面随机初始化，以直立度塑造起身动作，并门控部分干扰项。上游 `CM5` 分支的默认推理路径有翻倒停机保护。
+| 项目 | 规格 |
+| --- | --- |
+| 构型 | 四轮足，每条腿末端配一个轮 |
+| 执行器数量 | 16 |
+| 腿部关节 | 12 |
+| 轮电机 | 4 |
+| 部署主控 | RDK X5 |
+| 策略观测 | 已核对的默认模型为 3 帧，共 159 维 |
+| 策略推理 | 标称 50 Hz |
+| 电机控制 | 标称 400 Hz |
+| 控制模式 | 腿部位置目标与轮端速度目标 |
+| 电机通信 | 四路 CAN |
+| 部署框架 | C++ · ROS 2 Humble · ONNX Runtime |
 
-公式、课程阈值、复位和终止条件见[强化学习方法](docs/methodology.md)。
+观测维度和标称频率来自已审查的上游 `CM5` 分支配置。[整机规格](docs/robot_specifications.md)
 
-## 性能与实验
+## 性能指标
 
-| 任务或指标 | 结果 | 证据 |
+| 指标 | 结果 | 证据 |
 | --- | --- | --- |
-| 高台攀爬 | 90 cm | 项目报告，待补记录、测试阶段及障碍尺寸。 |
-| 无视觉台阶通行 | 25 cm | 项目报告，Isaac Lab 地形参数上限为 25 cm，待补通行记录及阶段。 |
-| 后双轮平衡行走 | 后双轮支撑及移动 | 已有训练任务，待补演示记录及阶段。 |
-| 翻倒恢复 | 翻倒自主起身 | 已有训练机制，待补演示记录及阶段。 |
-| 策略 / 电机频率 | 50 Hz / 400 Hz | 上游 `CM5` 分支配置值，待补 RDK X5 实测频率和抖动。 |
+| 最高高台攀爬 | 项目报告 **85 cm** | Isaac Lab 和 MuJoCo 均有仿真演示，试验记录和障碍实测尺寸待补。 |
+| 最大无视觉台阶通行高度 | **25 cm** | Isaac Lab 和 MuJoCo 均有演示，也是已核对的 Isaac Lab 地形生成参数上限。 |
+| 后双轮平衡行走 | 平衡、行走与转向 | Isaac Lab 和 MuJoCo 均有演示。 |
+| 翻倒自主起身 | 仰面自主起身 | Isaac Lab 和 MuJoCo 均有演示。 |
+| 策略推理频率 | **50 Hz** | 系统标称配置。 |
+| 电机控制频率 | **400 Hz** | 系统标称配置。 |
 
-[实验记录](docs/experiments.md)列出训练、Sim2Sim、嵌入式与实机运动各阶段的证据。成功率、最大速度、推理延迟、训练曲线和消融结果待补。
+实机运动结果和 RDK X5 实测时序待补。[实验记录](docs/experiments.md)
 
-## Sim2Sim 与实机部署
+## 项目仓库
 
-普通 Actor 导出 TorchScript 用于 MuJoCo、ONNX 用于在 RDK X5 上部署。默认策略按观测分量分组拼接 3 帧。运行端将 IMU 姿态和角速度转换至机身约定，映射 16 个关节索引，并输出腿部位置与轮端速度目标。[策略接口](docs/policy_interface.md)记录归一化、帧序、映射、方向、控制增益和已发现的差异。[部署说明](docs/deployment.md)提供上游构建及分阶段硬件测试入口。
+本仓库是项目展示主页，也是训练与部署模块的入口。
 
-## 资源导航
-
-| 模块 | 功能与技术栈 | 源仓库 | 快照路径 |
+| 模块 | 主要功能 | 技术栈 | 源仓库 |
 | --- | --- | --- | --- |
-| 强化学习训练与仿真 | Python、Isaac Lab、RSL-RL、MuJoCo | [Dog_train · master](https://github.com/HaoRan666666/Dog_train/tree/master) | `modules/training/` |
-| 实机部署 | C++、ROS 2、ONNX Runtime、IMU、CAN | [Dog_deploy · CM5](https://github.com/HaoRan666666/Dog_deploy/tree/CM5) | `modules/deployment/` |
+| **Dog_train** | 地形生成、奖励函数、课程学习、策略训练、MuJoCo Sim2Sim 和策略导出 | Python、Isaac Lab、PyTorch、RSL-RL、MuJoCo | [Dog_train](https://github.com/HaoRan666666/Dog_train/tree/master) |
+| **Dog_deploy** | 嵌入式 ONNX 推理、IMU 数据采集、电机控制和 CAN 通信 | C++、ROS 2、ONNX Runtime | [Dog_deploy](https://github.com/HaoRan666666/Dog_deploy/tree/CM5) |
 
-总仓库聚合已获授权的快照。模块代码修改、Issue 和 PR 提交至对应源仓库。待确认再分发授权后才生成快照。详见[模块管理](MODULES.md)和[贡献指南](CONTRIBUTING.md)。
+[模块快照管理与再分发规则](MODULES.md)
 
 ## 快速开始
 
-总仓库可用下方命令克隆。已有工作副本可执行 `git pull --ff-only`。训练和部署依赖的完整资源随对应源仓库提供。
+克隆总仓库，并按需克隆对应的源模块。
 
 ```bash
 git clone https://github.com/HaoRan666666/Robocon_Wheeldog_2026.git
@@ -123,14 +121,15 @@ git clone --branch master https://github.com/HaoRan666666/Dog_train.git
 git clone --branch CM5 https://github.com/HaoRan666666/Dog_deploy.git
 ```
 
-部署设备为 RDK X5，上游部署源码使用 `CM5` 分支。训练、回放及导出见[训练仓库说明](https://github.com/HaoRan666666/Dog_train/blob/master/README.md)。构建与启动见 [CM5 构建文档](https://github.com/HaoRan666666/Dog_deploy/blob/CM5/CM5_BUILD.md)。
+- **训练与 Sim2Sim** · [Dog_train 指南](https://github.com/HaoRan666666/Dog_train/blob/master/README.md)
+- **RDK X5 部署** · [项目部署说明](docs/deployment.md) · [上游 CM5 参考构建指南](https://github.com/HaoRan666666/Dog_deploy/blob/CM5/CM5_BUILD.md)
 
 ## 参考与致谢
 
-- 实际依赖包括 [Isaac Lab](https://github.com/isaac-sim/IsaacLab)、[RSL-RL](https://github.com/leggedrobotics/rsl_rl)、[MuJoCo](https://github.com/google-deepmind/mujoco)、[ROS 2 Humble](https://docs.ros.org/en/humble/) 和 [ONNX Runtime](https://github.com/microsoft/onnxruntime)。
-- PPO 算法参考 Schulman 等人的论文。[Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347)
-- 快照聚合与上游贡献流程参考。[RoboParty roboto_origin](https://github.com/Roboparty/roboto_origin)
+- **软件依赖** · [Isaac Lab](https://github.com/isaac-sim/IsaacLab) · [PyTorch](https://pytorch.org/) · [RSL-RL](https://github.com/leggedrobotics/rsl_rl) · [MuJoCo](https://github.com/google-deepmind/mujoco) · [ROS 2 Humble](https://docs.ros.org/en/humble/index.html) · [ONNX Runtime](https://onnxruntime.ai/)
+- **算法参考** · [Proximal Policy Optimization Algorithms（Schulman 等）](https://arxiv.org/abs/1707.06347)
+- **项目布局参考** · [RoboParty ROBOTO ORIGIN](https://github.com/Roboparty/roboto_origin)
 
 ## 许可证
 
-项目源码、模型、演示素材和团队资料须按具体文件确认再分发权限。已查到的组件许可证及其范围见[模块管理](MODULES.md)。目前总仓库尚无统一许可证声明。
+本仓库尚无统一许可证声明。再分发项目源码、模型、演示素材和团队资料前，须取得覆盖具体文件的书面授权。[组件许可证及再分发范围](MODULES.md)
