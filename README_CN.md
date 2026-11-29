@@ -28,7 +28,9 @@ Robocon WheelDog 2026 是面向 Robocon 的四轮足机器人运动控制项目�
 
 ### 后双轮平衡行走
 
-待补后双轮支撑和移动的原始视频。
+| Isaac Lab | MuJoCo Sim2Sim |
+| --- | --- |
+| ![Isaac Lab 后双轮平衡行走与转向](docs/media/biped_turns_isaaclab.gif) | ![MuJoCo 后双轮平衡行走与转向](docs/media/biped_turns_mujoco.gif) |
 
 ## 核心特性
 

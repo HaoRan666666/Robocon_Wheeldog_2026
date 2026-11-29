@@ -28,7 +28,9 @@ Robocon WheelDog 2026 is a four-wheel-legged robot locomotion project for Roboco
 
 ### Bipedal Wheel Locomotion
 
-Original footage of rear-wheel balancing and driving pending.
+| Isaac Lab | MuJoCo Sim2Sim |
+| --- | --- |
+| ![Rear-wheel locomotion and turning in Isaac Lab](docs/media/biped_turns_isaaclab.gif) | ![Rear-wheel locomotion and turning in MuJoCo](docs/media/biped_turns_mujoco.gif) |
 
 ## Key Features
 
