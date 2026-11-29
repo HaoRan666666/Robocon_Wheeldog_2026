@@ -22,10 +22,10 @@ The workflow connects policy training in Isaac Lab, Sim2Sim validation in MuJoCo
 
 | Task | Isaac Lab | MuJoCo |
 | --- | :---: | :---: |
-| **85 cm platform climbing** | <img src="docs/media/platform80cm_isaaclab.gif" width="320" alt="85 cm platform climbing in Isaac Lab"> | <img src="docs/media/platform80cm_mujoco.gif" width="320" alt="85 cm platform climbing in MuJoCo"> |
+| **85 cm platform climbing** | <img src="docs/media/platform_isaaclab.gif" width="320" alt="85 cm platform climbing in Isaac Lab"> | <img src="docs/media/platform_mujoco.gif" width="320" alt="85 cm platform climbing in MuJoCo"> |
 | **25 cm blind stair traversal** | <img src="docs/media/stair25cm_isaaclab.gif" width="320" alt="25 cm blind stair traversal in Isaac Lab"> | <img src="docs/media/stair25cm_mujoco.gif" width="320" alt="25 cm blind stair traversal in MuJoCo"> |
 | **Rear-wheel locomotion and turning** | <img src="docs/media/biped_turns_isaaclab.gif" width="320" alt="Rear-wheel driving and turning in Isaac Lab"> | <img src="docs/media/biped_turns_mujoco.gif" width="320" alt="Rear-wheel driving and turning in MuJoCo"> |
-| **Autonomous fall recovery (from the back)** | <img src="docs/media/recovery_supine_isaaclab.gif" width="320" alt="Supine recovery in Isaac Lab"> | <img src="docs/media/recovery_supine_mujoco.gif" width="320" alt="Supine recovery in MuJoCo"> |
+| **Autonomous fall recovery** | <img src="docs/media/recovery_supine_isaaclab.gif" width="320" alt="Supine recovery in Isaac Lab"> | <img src="docs/media/recovery_supine_mujoco.gif" width="320" alt="Supine recovery in MuJoCo"> |
 
 The GIFs show simulation runs. See [Performance](#performance) for the evidence status.
 

@@ -22,10 +22,10 @@ Robocon WheelDog 2026 是面向 Robocon 复杂地形任务的四轮足机器人�
 
 | 任务 | Isaac Lab | MuJoCo |
 | --- | :---: | :---: |
-| **85 cm 高台攀爬** | <img src="docs/media/platform80cm_isaaclab.gif" width="320" alt="Isaac Lab 85 cm 高台攀爬"> | <img src="docs/media/platform80cm_mujoco.gif" width="320" alt="MuJoCo 85 cm 高台攀爬"> |
+| **85 cm 高台攀爬** | <img src="docs/media/platform_isaaclab.gif" width="320" alt="Isaac Lab 85 cm 高台攀爬"> | <img src="docs/media/platform_mujoco.gif" width="320" alt="MuJoCo 85 cm 高台攀爬"> |
 | **25 cm 无视觉台阶通行** | <img src="docs/media/stair25cm_isaaclab.gif" width="320" alt="Isaac Lab 25 cm 无视觉台阶通行"> | <img src="docs/media/stair25cm_mujoco.gif" width="320" alt="MuJoCo 25 cm 无视觉台阶通行"> |
 | **后双轮平衡行走与转向** | <img src="docs/media/biped_turns_isaaclab.gif" width="320" alt="Isaac Lab 后双轮平衡行走与转向"> | <img src="docs/media/biped_turns_mujoco.gif" width="320" alt="MuJoCo 后双轮平衡行走与转向"> |
-| **翻倒自主起身（仰面）** | <img src="docs/media/recovery_supine_isaaclab.gif" width="320" alt="Isaac Lab 仰面起身"> | <img src="docs/media/recovery_supine_mujoco.gif" width="320" alt="MuJoCo 仰面起身"> |
+| **翻倒自主起身** | <img src="docs/media/recovery_supine_isaaclab.gif" width="320" alt="Isaac Lab 仰面起身"> | <img src="docs/media/recovery_supine_mujoco.gif" width="320" alt="MuJoCo 仰面起身"> |
 
 表中 GIF 均为仿真演示，证据状态见[性能指标](#性能指标)。
 
