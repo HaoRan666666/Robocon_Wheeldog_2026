@@ -14,9 +14,15 @@ Robocon WheelDog 2026 is a four-wheel-legged robot locomotion project for Roboco
 | --- | --- |
 | ![80 cm platform climbing in Isaac Lab](docs/media/platform80cm_isaaclab.gif) | ![80 cm platform climbing in MuJoCo](docs/media/platform80cm_mujoco.gif) |
 
-| Blind Stair Traversal | Bipedal Wheel Locomotion | Fall Recovery |
-| --- | --- | --- |
-| Original video pending. Project-reported stair traversal up to **25 cm**. | Original footage of rear-wheel balancing and driving pending. | Original footage of self-righting from side or back pending. |
+### 25 cm Blind Stair Traversal
+
+| Isaac Lab | MuJoCo Sim2Sim |
+| --- | --- |
+| ![25 cm blind stair traversal in Isaac Lab](docs/media/stair25cm_isaaclab.gif) | ![25 cm blind stair traversal in MuJoCo](docs/media/stair25cm_mujoco.gif) |
+
+| Bipedal Wheel Locomotion | Fall Recovery |
+| --- | --- |
+| Original footage of rear-wheel balancing and driving pending. | Original footage of self-righting from side or back pending. |
 
 ## Key Features
 

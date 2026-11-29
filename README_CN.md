@@ -14,9 +14,15 @@ Robocon WheelDog 2026 是面向 Robocon 的四轮足机器人运动控制项目�
 | --- | --- |
 | ![Isaac Lab 中的 80 cm 高台攀爬](docs/media/platform80cm_isaaclab.gif) | ![MuJoCo 中的 80 cm 高台攀爬](docs/media/platform80cm_mujoco.gif) |
 
-| 无视觉台阶通行 | 后双轮平衡行走 | 翻倒自主起身 |
-| --- | --- | --- |
-| 待补原始视频。项目报告最高 **25 cm**。 | 待补后双轮支撑和移动的原始视频。 | 待补侧躺、仰面起身的原始视频。 |
+### 25 cm 无视觉台阶通行
+
+| Isaac Lab | MuJoCo Sim2Sim |
+| --- | --- |
+| ![Isaac Lab 中的 25 cm 无视觉台阶通行](docs/media/stair25cm_isaaclab.gif) | ![MuJoCo 中的 25 cm 无视觉台阶通行](docs/media/stair25cm_mujoco.gif) |
+
+| 后双轮平衡行走 | 翻倒自主起身 |
+| --- | --- |
+| 待补后双轮支撑和移动的原始视频。 | 待补侧躺、仰面起身的原始视频。 |
 
 ## 核心特性
 
