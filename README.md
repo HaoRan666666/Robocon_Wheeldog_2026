@@ -31,10 +31,10 @@ The GIFs show simulation runs. See [Performance](#performance) for the evidence 
 
 ## Technical Highlights
 
-- **Terrain-adaptive rewards.** In platform training, height scans estimate local flatness and adjust body posture and joint penalties. This encourages stable motion on flat ground while allowing the pitch and leg movement needed for climbing. [Reward design](docs/methodology.md#terrain-adaptive-reward--地形自适应奖励)
-- **Blind locomotion on challenging terrain.** The asymmetric Actor–Critic gives the Actor proprioceptive history and velocity commands, while the Critic also receives privileged terrain heights during training. A terrain curriculum increases obstacle difficulty as the robot progresses. At inference, the blind Actor uses IMU and motor feedback without a camera or terrain scanner. [Training methodology](docs/methodology.md)
-- **Task-specific reinforcement learning.** Platform climbing, blind stair traversal and rear-wheel locomotion have dedicated training configurations. The platform task also trains fall recovery from randomized side and back poses on flat terrain. [Task designs](docs/methodology.md)
-- **Sim2Sim and embedded deployment.** MuJoCo replays the TorchScript Actor. The deployment path exports ONNX for inference on RDK X5 and uses C++ and ROS 2 for separate policy and motor control loops. Integration checks cover observation history, IMU frame conventions and joint mapping. [Policy interface](docs/policy_interface.md) · [Deployment workflow](docs/deployment.md)
+- **Terrain-adaptive rewards.** In platform training, height scans estimate local flatness and adjust body posture and joint penalties. This encourages stable motion on flat ground while allowing the pitch and leg movement needed for climbing.
+- **Blind locomotion on challenging terrain.** The asymmetric Actor–Critic gives the Actor proprioceptive history and velocity commands, while the Critic also receives privileged terrain heights during training. A terrain curriculum increases obstacle difficulty as the robot progresses. At inference, the blind Actor uses IMU and motor feedback without a camera or terrain scanner.
+- **Task-specific reinforcement learning.** Platform climbing, blind stair traversal and rear-wheel locomotion have dedicated training configurations. The platform task also trains fall recovery from randomized side and back poses on flat terrain.
+- **Sim2Sim and embedded deployment.** MuJoCo replays the TorchScript Actor. The deployment path exports ONNX for inference on RDK X5 and uses C++ and ROS 2 for separate policy and motor control loops. Integration checks cover observation history, IMU frame conventions and joint mapping.
 
 ## System Architecture
 
@@ -73,8 +73,6 @@ flowchart TB
   Export -->|ONNX| Infer
 ```
 
-[Detailed system architecture](docs/architecture.md)
-
 ## Robot Specifications
 
 | Item | Specification |
@@ -93,7 +91,7 @@ flowchart TB
 | Motor communications | Four CAN buses |
 | Deployment stack | C++ · ROS 2 Humble · ONNX Runtime |
 
-The observation size and nominal rates come from the reviewed upstream `CM5` branch configuration. [Robot specifications](docs/robot_specifications.md)
+The observation size and nominal rates come from the reviewed upstream `CM5` branch configuration.
 
 ## Performance
 
@@ -130,7 +128,7 @@ git clone --branch CM5 https://github.com/HaoRan666666/Dog_deploy.git
 ```
 
 - **Training and Sim2Sim** · [Dog_train guide](https://github.com/HaoRan666666/Dog_train/blob/master/README.md)
-- **Deployment on RDK X5** · [Project deployment guide](docs/deployment.md) · [Upstream CM5 reference build](https://github.com/HaoRan666666/Dog_deploy/blob/CM5/CM5_BUILD.md)
+- **Deployment on RDK X5** · [Upstream CM5 reference build](https://github.com/HaoRan666666/Dog_deploy/blob/CM5/CM5_BUILD.md)
 
 ## Acknowledgements
 

@@ -29,10 +29,10 @@ Robocon WheelDog 2026 是面向 Robocon 复杂地形任务的四轮足机器人�
 
 ## 技术亮点
 
-- **地形自适应奖励机制。** 高台训练通过高度扫描估计局部平坦度，动态调整机身姿态和关节惩罚权重，在平地鼓励稳定运动，在越障时给俯仰和腿部动作留出空间。[奖励设计](docs/methodology.md#terrain-adaptive-reward--地形自适应奖励)
-- **无视觉复杂地形运动控制。** 非对称 Actor–Critic 为 Actor 提供本体历史观测和速度指令，Critic 在训练时额外接收特权地形高度。地形课程根据训练进展逐步提高越障难度。部署时 Actor 依赖 IMU 和电机反馈，无需摄像头或地形扫描输入。[训练方法](docs/methodology.md)
-- **多运动任务强化学习。** 高台攀爬、无视觉台阶通行和后双轮平衡行走各有专用训练配置。高台任务的平地区域还通过随机侧躺和仰面起始姿态训练翻倒恢复。[任务设计](docs/methodology.md)
-- **Sim2Sim 与嵌入式部署。** MuJoCo 使用 TorchScript Actor 回放。嵌入式链路导出 ONNX，由 RDK X5 推理，C++ 和 ROS 2 分别调度策略与电机控制循环。跨平台对齐涵盖历史观测、IMU 坐标约定和关节映射。[策略接口](docs/policy_interface.md) · [部署流程](docs/deployment.md)
+- **地形自适应奖励机制。** 高台训练通过高度扫描估计局部平坦度，动态调整机身姿态和关节惩罚权重，在平地鼓励稳定运动，在越障时给俯仰和腿部动作留出空间。
+- **无视觉复杂地形运动控制。** 非对称 Actor–Critic 为 Actor 提供本体历史观测和速度指令，Critic 在训练时额外接收特权地形高度。地形课程根据训练进展逐步提高越障难度。部署时 Actor 依赖 IMU 和电机反馈，无需摄像头或地形扫描输入。
+- **多运动任务强化学习。** 高台攀爬、无视觉台阶通行和后双轮平衡行走各有专用训练配置。高台任务的平地区域还通过随机侧躺和仰面起始姿态训练翻倒恢复。
+- **Sim2Sim 与嵌入式部署。** MuJoCo 使用 TorchScript Actor 回放。嵌入式链路导出 ONNX，由 RDK X5 推理，C++ 和 ROS 2 分别调度策略与电机控制循环。跨平台对齐涵盖历史观测、IMU 坐标约定和关节映射。
 
 ## 系统架构
 
@@ -71,8 +71,6 @@ flowchart TB
   Export -->|ONNX| Infer
 ```
 
-[详细系统架构](docs/architecture.md)
-
 ## 机器人规格
 
 | 项目 | 规格 |
@@ -84,14 +82,14 @@ flowchart TB
 | 腿部关节 | 12 |
 | 轮电机 | 4 |
 | 部署主控 | RDK X5 |
-| 策略观测 | 已核对的默认模型为 3 帧，共 159 维 |
+| 策略观测 | 共 159 维 |
 | 策略推理 | 50 Hz |
 | 电机控制 | 400 Hz |
 | 控制模式 | 腿部位置目标与轮端速度目标 |
 | 电机通信 | 四路 CAN |
 | 部署框架 | C++ · ROS 2 Humble · ONNX Runtime |
 
-观测维度和标称频率来自已审查的上游 `CM5` 分支配置。[整机规格](docs/robot_specifications.md)
+观测维度和标称频率来自已审查的上游 `CM5` 分支配置。
 
 ## 性能指标
 
@@ -113,8 +111,6 @@ flowchart TB
 | **Dog_train** | 地形生成、奖励函数、课程学习、策略训练、MuJoCo Sim2Sim 和策略导出 | Python、Isaac Lab、PyTorch、RSL-RL、MuJoCo | [Dog_train](https://github.com/HaoRan666666/Dog_train/tree/master) |
 | **Dog_deploy** | 嵌入式 ONNX 推理、IMU 数据采集、电机控制和 CAN 通信 | C++、ROS 2、ONNX Runtime | [Dog_deploy](https://github.com/HaoRan666666/Dog_deploy/tree/CM5) |
 
-[模块快照管理与再分发规则](MODULES.md)
-
 ## 快速开始
 
 克隆总仓库，并按需克隆对应的源模块。
@@ -126,7 +122,7 @@ git clone --branch CM5 https://github.com/HaoRan666666/Dog_deploy.git
 ```
 
 - **训练与 Sim2Sim** · [Dog_train 指南](https://github.com/HaoRan666666/Dog_train/blob/master/README.md)
-- **RDK X5 部署** · [项目部署说明](docs/deployment.md) · [上游 CM5 参考构建指南](https://github.com/HaoRan666666/Dog_deploy/blob/CM5/CM5_BUILD.md)
+- **RDK X5 部署** · [上游 CM5 参考构建指南](https://github.com/HaoRan666666/Dog_deploy/blob/CM5/CM5_BUILD.md)
 
 ## 参考与致谢
 
