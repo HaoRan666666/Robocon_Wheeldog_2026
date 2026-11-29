@@ -3,13 +3,19 @@
 The graph follows the reviewed RP_wd proprioceptive training path and the `wheel_quad` implementation on the upstream `CM5` branch. The export connects both validation targets. The identifiers of the checkpoints actually used for each demonstration are pending. Branches and commit baselines are listed in [MODULES.md](../MODULES.md).
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    padding: 18
+---
 flowchart LR
   subgraph Train["Isaac Lab training"]
     Sim["RP_wd simulator"]
-    Obs["3-frame proprioceptive observations"]
-    Scan["Privileged terrain height scan"]
+    Obs["Proprioception<br/>3-frame history"]
+    Scan["Privileged<br/>terrain height scan"]
     Reward["Terrain-adaptive reward"]
-    PPO["PPO asymmetric actor–critic"]
+    PPO["Asymmetric PPO<br/>actor–critic"]
     Sim --> Obs
     Sim --> Scan
     Sim --> Reward
@@ -18,17 +24,17 @@ flowchart LR
     Reward --> PPO
     PPO -->|16 policy actions| Sim
   end
-  PPO --> Export["Actor export with observation normalizer"]
+  PPO --> Export["Actor export<br/>Observation normalizer"]
   Export -->|TorchScript| MJ["MuJoCo Sim2Sim"]
   Export -->|ONNX| Infer
   subgraph RDK["RDK X5 · ROS 2 C++"]
     IMU["IMU feedback"]
-    Feedback["Body-frame IMU and joint feedback"]
-    Infer["50 Hz policy thread · ONNX Runtime"]
-    Control["400 Hz motor control thread"]
+    Feedback["Body-frame IMU<br/>and joint feedback"]
+    Infer["50 Hz policy thread<br/>ONNX Runtime"]
+    Control["400 Hz<br/>Motor control thread"]
     CAN["Four CAN buses"]
-    Leg["12 leg joints · position targets"]
-    Wheel["4 wheels · velocity targets"]
+    Leg["12 leg joints<br/>Position targets"]
+    Wheel["4 wheels<br/>Velocity targets"]
     IMU --> Feedback
     CAN -->|Motor feedback| Feedback
     Feedback --> Infer

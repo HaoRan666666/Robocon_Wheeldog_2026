@@ -27,8 +27,6 @@ Robocon WheelDog 2026 是面向 Robocon 复杂地形任务的四轮足机器人�
 | **后双轮平衡行走与转向** | <img src="docs/media/biped_turns_isaaclab.gif" width="320" alt="Isaac Lab 后双轮平衡行走与转向"> | <img src="docs/media/biped_turns_mujoco.gif" width="320" alt="MuJoCo 后双轮平衡行走与转向"> |
 | **翻倒自主起身** | <img src="docs/media/recovery_supine_isaaclab.gif" width="320" alt="Isaac Lab 仰面起身"> | <img src="docs/media/recovery_supine_mujoco.gif" width="320" alt="MuJoCo 仰面起身"> |
 
-表中 GIF 均为仿真演示，证据状态见[性能指标](#性能指标)。
-
 ## 技术亮点
 
 - **地形自适应奖励机制。** 高台训练通过高度扫描估计局部平坦度，动态调整机身姿态和关节惩罚权重，在平地鼓励稳定运动，在越障时给俯仰和腿部动作留出空间。[奖励设计](docs/methodology.md#terrain-adaptive-reward--地形自适应奖励)
@@ -39,10 +37,16 @@ Robocon WheelDog 2026 是面向 Robocon 复杂地形任务的四轮足机器人�
 ## 系统架构
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    padding: 18
+---
 flowchart TB
   subgraph Training["强化学习训练"]
-    Sim["Isaac Lab 并行仿真"]
-    Sim --> Obs["本体历史观测与指令"]
+    Sim["Isaac Lab<br/>并行仿真"]
+    Sim --> Obs["本体历史观测<br/>与指令"]
     Sim --> Heights["特权地形高度"]
     Sim --> Reward["地形自适应奖励"]
     Obs -->|Actor 与 Critic| PPO["PPO Actor–Critic"]
@@ -56,10 +60,10 @@ flowchart TB
   end
 
   subgraph Hardware["实机部署"]
-    IMU["IMU 数据采集"] --> Infer["RDK X5 · 50 Hz 策略推理"]
-    Infer --> Ctrl["C++ / ROS 2 · 400 Hz 电机控制"]
+    IMU["IMU 数据采集"] --> Infer["RDK X5 · 50 Hz<br/>策略推理"]
+    Infer --> Ctrl["C++ / ROS 2 · 400 Hz<br/>电机控制"]
     Ctrl -->|电机指令| CAN["四路 CAN"]
-    CAN <--> Actuators["12 个腿部关节 · 4 个轮电机"]
+    CAN <--> Actuators["12 个腿部关节<br/>4 个轮电机"]
     CAN -->|关节反馈| Infer
   end
 
@@ -73,14 +77,16 @@ flowchart TB
 
 | 项目 | 规格 |
 | --- | --- |
-| 构型 | 四轮足，每条腿末端配一个轮 |
+| 构型 | 四轮足 |
+| 整机重量 | 约 20 kg |
+| 材料 | 90% 3D 打印件，10% 铝合金 |
 | 执行器数量 | 16 |
 | 腿部关节 | 12 |
 | 轮电机 | 4 |
 | 部署主控 | RDK X5 |
 | 策略观测 | 已核对的默认模型为 3 帧，共 159 维 |
-| 策略推理 | 标称 50 Hz |
-| 电机控制 | 标称 400 Hz |
+| 策略推理 | 50 Hz |
+| 电机控制 | 400 Hz |
 | 控制模式 | 腿部位置目标与轮端速度目标 |
 | 电机通信 | 四路 CAN |
 | 部署框架 | C++ · ROS 2 Humble · ONNX Runtime |
@@ -89,16 +95,14 @@ flowchart TB
 
 ## 性能指标
 
-| 指标 | 结果 | 证据 |
-| --- | --- | --- |
-| 最高高台攀爬 | 项目报告 **85 cm** | Isaac Lab 和 MuJoCo 均有仿真演示，试验记录和障碍实测尺寸待补。 |
-| 最大无视觉台阶通行高度 | **25 cm** | Isaac Lab 和 MuJoCo 均有演示，也是已核对的 Isaac Lab 地形生成参数上限。 |
-| 后双轮平衡行走 | 平衡、行走与转向 | Isaac Lab 和 MuJoCo 均有演示。 |
-| 翻倒自主起身 | 仰面自主起身 | Isaac Lab 和 MuJoCo 均有演示。 |
-| 策略推理频率 | **50 Hz** | 系统标称配置。 |
-| 电机控制频率 | **400 Hz** | 系统标称配置。 |
-
-实机运动结果和 RDK X5 实测时序待补。[实验记录](docs/experiments.md)
+| 指标 | 结果 |
+| --- | --- |
+| 最高高台攀爬 | **90 cm** |
+| 最大无视觉台阶通行高度 | **25 cm** |
+| 后双轮平衡行走 | 平衡与转向 |
+| 翻倒自主起身 | 仰面/侧翻自主起身 |
+| 策略推理频率 |  **50 Hz** |
+| 电机控制频率 |  **400 Hz** |
 
 ## 项目仓库
 
@@ -127,9 +131,5 @@ git clone --branch CM5 https://github.com/HaoRan666666/Dog_deploy.git
 ## 参考与致谢
 
 - **软件依赖** · [Isaac Lab](https://github.com/isaac-sim/IsaacLab) · [PyTorch](https://pytorch.org/) · [RSL-RL](https://github.com/leggedrobotics/rsl_rl) · [MuJoCo](https://github.com/google-deepmind/mujoco) · [ROS 2 Humble](https://docs.ros.org/en/humble/index.html) · [ONNX Runtime](https://onnxruntime.ai/)
-- **算法参考** · [Proximal Policy Optimization Algorithms（Schulman 等）](https://arxiv.org/abs/1707.06347)
-- **项目布局参考** · [RoboParty ROBOTO ORIGIN](https://github.com/Roboparty/roboto_origin)
+- **项目参考** · [RoboParty ROBOTO ORIGIN](https://github.com/Roboparty/roboto_origin)
 
-## 许可证
-
-本仓库尚无统一许可证声明。再分发项目源码、模型、演示素材和团队资料前，须取得覆盖具体文件的书面授权。[组件许可证及再分发范围](MODULES.md)

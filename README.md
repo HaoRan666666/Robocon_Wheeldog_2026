@@ -39,12 +39,18 @@ The GIFs show simulation runs. See [Performance](#performance) for the evidence 
 ## System Architecture
 
 ```mermaid
+---
+config:
+  htmlLabels: false
+  flowchart:
+    padding: 18
+---
 flowchart TB
   subgraph Training["Reinforcement Learning Training"]
-    Sim["Isaac Lab parallel simulation"]
-    Sim --> Obs["Proprioceptive history and commands"]
-    Sim --> Heights["Privileged terrain heights"]
-    Sim --> Reward["Terrain-adaptive reward"]
+    Sim["Isaac Lab<br/>Parallel simulation"]
+    Sim --> Obs["Proprioceptive history<br/>and commands"]
+    Sim --> Heights["Privileged<br/>terrain heights"]
+    Sim --> Reward["Terrain-adaptive<br/>reward"]
     Obs -->|Actor and Critic| PPO["PPO Actor–Critic"]
     Heights -->|Critic only| PPO
     Reward --> PPO
@@ -56,10 +62,10 @@ flowchart TB
   end
 
   subgraph Hardware["Hardware Deployment"]
-    IMU["IMU data acquisition"] --> Infer["RDK X5 · 50 Hz policy inference"]
-    Infer --> Ctrl["C++ / ROS 2 · 400 Hz motor control"]
+    IMU["IMU data acquisition"] --> Infer["RDK X5 · 50 Hz<br/>Policy inference"]
+    Infer --> Ctrl["C++ / ROS 2 · 400 Hz<br/>Motor control"]
     Ctrl -->|Motor commands| CAN["Four CAN buses"]
-    CAN <--> Actuators["12 leg joints · 4 wheel motors"]
+    CAN <--> Actuators["12 leg joints<br/>4 wheel motors"]
     CAN -->|Joint feedback| Infer
   end
 
@@ -74,6 +80,8 @@ flowchart TB
 | Item | Specification |
 | --- | --- |
 | Configuration | Quadruped with one wheel at each foot |
+| Robot mass | Approx. 20 kg |
+| Materials | 90% 3D-printed parts, 10% aluminum alloy |
 | Actuators | 16 |
 | Leg joints | 12 |
 | Wheel motors | 4 |
@@ -89,16 +97,16 @@ The observation size and nominal rates come from the reviewed upstream `CM5` bra
 
 ## Performance
 
-| Metric | Result | Evidence |
-| --- | --- | --- |
-| Maximum platform climb | **85 cm** reported | Isaac Lab and MuJoCo simulation clips are available. Run records and measured obstacle dimensions are pending. |
-| Maximum blind stair height | **25 cm** | Shown in Isaac Lab and MuJoCo. Also the upper bound in the reviewed Isaac Lab terrain generator. |
-| Rear-wheel locomotion | Balancing, driving and turning | Shown in Isaac Lab and MuJoCo. |
-| Autonomous fall recovery | Self-righting from the back | Shown in Isaac Lab and MuJoCo. |
-| Policy inference rate | **50 Hz** | Nominal system configuration. |
-| Motor control rate | **400 Hz** | Nominal system configuration. |
+| Metric | Result |
+| --- | --- |
+| Maximum platform climb | **85 cm** reported |
+| Maximum blind stair height | **25 cm** |
+| Rear-wheel locomotion | Balancing, driving and turning |
+| Autonomous fall recovery | Self-righting from the back |
+| Policy inference rate | **50 Hz** nominal |
+| Motor control rate | **400 Hz** nominal |
 
-Physical robot motion results and measured RDK X5 timing are pending. [Experiment record](docs/experiments.md)
+Physical robot motion results and measured RDK X5 timing are pending.
 
 ## Repositories
 
