@@ -20,9 +20,15 @@ Robocon WheelDog 2026 is a four-wheel-legged robot locomotion project for Roboco
 | --- | --- |
 | ![25 cm blind stair traversal in Isaac Lab](docs/media/stair25cm_isaaclab.gif) | ![25 cm blind stair traversal in MuJoCo](docs/media/stair25cm_mujoco.gif) |
 
-| Bipedal Wheel Locomotion | Fall Recovery |
+### Fall Recovery from a Supine Position
+
+| Isaac Lab | MuJoCo Sim2Sim |
 | --- | --- |
-| Original footage of rear-wheel balancing and driving pending. | Original footage of self-righting from side or back pending. |
+| ![Supine recovery in Isaac Lab](docs/media/recovery_supine_isaaclab.gif) | ![Supine recovery in MuJoCo](docs/media/recovery_supine_mujoco.gif) |
+
+### Bipedal Wheel Locomotion
+
+Original footage of rear-wheel balancing and driving pending.
 
 ## Key Features
 
