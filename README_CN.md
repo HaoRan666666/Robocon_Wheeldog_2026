@@ -27,13 +27,6 @@ Robocon WheelDog 2026 是面向 Robocon 复杂地形任务的四轮足机器人�
 | **后双轮平衡行走与转向** | <img src="docs/media/biped_turns_isaaclab.gif" width="320" alt="Isaac Lab 后双轮平衡行走与转向"> | <img src="docs/media/biped_turns_mujoco.gif" width="320" alt="MuJoCo 后双轮平衡行走与转向"> |
 | **翻倒自主起身** | <img src="docs/media/recovery_supine_isaaclab.gif" width="320" alt="Isaac Lab 仰面起身"> | <img src="docs/media/recovery_supine_mujoco.gif" width="320" alt="MuJoCo 仰面起身"> |
 
-## 技术亮点
-
-- **地形自适应奖励机制。** 高台训练通过高度扫描估计局部平坦度，动态调整机身姿态和关节惩罚权重，在平地鼓励稳定运动，在越障时给俯仰和腿部动作留出空间。
-- **无视觉复杂地形运动控制。** 非对称 Actor–Critic 为 Actor 提供本体历史观测和速度指令，Critic 在训练时额外接收特权地形高度。地形课程根据训练进展逐步提高越障难度。部署时 Actor 依赖 IMU 和电机反馈，无需摄像头或地形扫描输入。
-- **多运动任务强化学习。** 高台攀爬、无视觉台阶通行和后双轮平衡行走各有专用训练配置。高台任务的平地区域还通过随机侧躺和仰面起始姿态训练翻倒恢复。
-- **Sim2Sim 与嵌入式部署。** MuJoCo 使用 TorchScript Actor 回放。嵌入式链路导出 ONNX，由 RDK X5 推理，C++ 和 ROS 2 分别调度策略与电机控制循环。跨平台对齐涵盖历史观测、IMU 坐标约定和关节映射。
-
 ## 系统架构
 
 ```mermaid

@@ -29,13 +29,6 @@ The workflow connects policy training in Isaac Lab, Sim2Sim validation in MuJoCo
 
 The GIFs show simulation runs. See [Performance](#performance) for the evidence status.
 
-## Technical Highlights
-
-- **Terrain-adaptive rewards.** In platform training, height scans estimate local flatness and adjust body posture and joint penalties. This encourages stable motion on flat ground while allowing the pitch and leg movement needed for climbing.
-- **Blind locomotion on challenging terrain.** The asymmetric Actor–Critic gives the Actor proprioceptive history and velocity commands, while the Critic also receives privileged terrain heights during training. A terrain curriculum increases obstacle difficulty as the robot progresses. At inference, the blind Actor uses IMU and motor feedback without a camera or terrain scanner.
-- **Task-specific reinforcement learning.** Platform climbing, blind stair traversal and rear-wheel locomotion have dedicated training configurations. The platform task also trains fall recovery from randomized side and back poses on flat terrain.
-- **Sim2Sim and embedded deployment.** MuJoCo replays the TorchScript Actor. The deployment path exports ONNX for inference on RDK X5 and uses C++ and ROS 2 for separate policy and motor control loops. Integration checks cover observation history, IMU frame conventions and joint mapping.
-
 ## System Architecture
 
 ```mermaid
