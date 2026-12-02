@@ -104,7 +104,7 @@ This repository is the project homepage and entry point for the training and dep
 | Module | Scope | Stack | Source |
 | --- | --- | --- | --- |
 | **Dog_train** | Terrain generation, rewards, curricula, policy training, MuJoCo Sim2Sim and policy export | Python, Isaac Lab, PyTorch, RSL-RL, MuJoCo | [Dog_train · `master`](https://github.com/HaoRan666666/Dog_train/tree/master) |
-| **Dog_deploy** | Embedded ONNX inference, IMU acquisition, motor control and CAN communication | C++, ROS 2, ONNX Runtime | [Dog_deploy · `CM5`](https://github.com/HaoRan666666/Dog_deploy/tree/CM5) |
+| **Dog_deploy** | Embedded ONNX inference, IMU acquisition, motor control and CAN communication | C++, ROS 2, ONNX Runtime | [Dog_deploy · `RDK`](https://github.com/HaoRan666666/Dog_deploy/tree/RDK) |
 
 [Snapshot management and redistribution rules](MODULES.md)
 
@@ -115,11 +115,11 @@ Clone the project portal and the source modules you need.
 ```bash
 git clone https://github.com/HaoRan666666/Robocon_Wheeldog_2026.git
 git clone --branch master https://github.com/HaoRan666666/Dog_train.git
-git clone --branch CM5 https://github.com/HaoRan666666/Dog_deploy.git
+git clone --branch RDK https://github.com/HaoRan666666/Dog_deploy.git
 ```
 
 - **Training and Sim2Sim** · [Dog_train guide](https://github.com/HaoRan666666/Dog_train/blob/master/README.md)
-- **Deployment on RDK X5** · [Upstream CM5 reference build](https://github.com/HaoRan666666/Dog_deploy/blob/CM5/CM5_BUILD.md)
+- **Deployment on RDK X5** · [Dog_deploy deployment guide](https://github.com/HaoRan666666/Dog_deploy/blob/RDK/README.md)
 
 ## Acknowledgements
 

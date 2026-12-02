@@ -100,7 +100,7 @@ flowchart TB
 | 模块 | 主要功能 | 技术栈 | 源仓库 |
 | --- | --- | --- | --- |
 | **Dog_train** | 地形生成、奖励函数、课程学习、策略训练、MuJoCo Sim2Sim 和策略导出 | Python、Isaac Lab、PyTorch、RSL-RL、MuJoCo | [Dog_train](https://github.com/HaoRan666666/Dog_train/tree/master) |
-| **Dog_deploy** | 嵌入式 ONNX 推理、IMU 数据采集、电机控制和 CAN 通信 | C++、ROS 2、ONNX Runtime | [Dog_deploy](https://github.com/HaoRan666666/Dog_deploy/tree/CM5) |
+| **Dog_deploy** | 嵌入式 ONNX 推理、IMU 数据采集、电机控制和 CAN 通信 | C++、ROS 2、ONNX Runtime | [Dog_deploy · `RDK`](https://github.com/HaoRan666666/Dog_deploy/tree/RDK) |
 
 ## 快速开始
 
@@ -109,11 +109,11 @@ flowchart TB
 ```bash
 git clone https://github.com/HaoRan666666/Robocon_Wheeldog_2026.git
 git clone --branch master https://github.com/HaoRan666666/Dog_train.git
-git clone --branch CM5 https://github.com/HaoRan666666/Dog_deploy.git
+git clone --branch RDK https://github.com/HaoRan666666/Dog_deploy.git
 ```
 
 - **训练与 Sim2Sim** · [Dog_train 指南](https://github.com/HaoRan666666/Dog_train/blob/master/README.md)
-- **RDK X5 部署** · [上游 CM5 参考构建指南](https://github.com/HaoRan666666/Dog_deploy/blob/CM5/CM5_BUILD.md)
+- **RDK X5 部署** · [Dog_deploy 部署指南](https://github.com/HaoRan666666/Dog_deploy/blob/RDK/README_CN.md)
 
 ## 参考与致谢
 
