@@ -82,8 +82,6 @@ flowchart TB
 | 电机通信 | 四路 CAN |
 | 部署框架 | C++ · ROS 2 Humble · ONNX Runtime |
 
-观测维度和标称频率来自已审查的上游 `CM5` 分支配置。
-
 ## 性能指标
 
 | 指标 | 结果 |

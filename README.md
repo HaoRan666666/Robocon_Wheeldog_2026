@@ -84,8 +84,6 @@ flowchart TB
 | Motor communications | Four CAN buses |
 | Deployment stack | C++ · ROS 2 Humble · ONNX Runtime |
 
-The observation size and nominal rates come from the reviewed upstream `CM5` branch configuration.
-
 ## Performance
 
 | Metric | Result |
