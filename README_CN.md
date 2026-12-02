@@ -20,6 +20,14 @@ Robocon WheelDog 2026 是面向 Robocon 复杂地形任务的四轮足机器人�
 
 ## 运动演示
 
+### 实机演示
+
+<p align="center">
+  <img src="docs/media/wheeled_quadruped_hardware_demo.gif" width="480" alt="WheelDog 四轮足机器人实机运动演示">
+</p>
+
+### 仿真演示
+
 | 任务 | Isaac Lab | MuJoCo |
 | --- | :---: | :---: |
 | **85 cm 高台攀爬** | <img src="docs/media/platform_isaaclab.gif" width="320" alt="Isaac Lab 85 cm 高台攀爬"> | <img src="docs/media/platform_mujoco.gif" width="320" alt="MuJoCo 85 cm 高台攀爬"> |
